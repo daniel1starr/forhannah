@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      background-color: #fce4ec;
+    }
+
+    img {
+      max-width: 30%;
+      height: auto;
+
+
+    }
+
+    h3 {
+     color: #C21E56 
+    }
+    button {
+      font-size: 18px;
+      padding: 12px 20px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+     position: relative;
+     z-index: 10;
+     transition: transform 0.3s ease;
+     background-color: #4caf50; /* green */
+     color: white;
+     border: none;
+    }
+    
+
+    #noBtn {
+    background-color: #f44336; /* red */
+    color: white;
+    border: none;
+    }
+  </style>
+ <title>For Hannah :></title>
+ </head>
+
+ <body>
+     <img src="cat-flower.jpg" alt="cat" />
+
+     <h3> May I be your Valentine Hannah?</h3>
+
+     
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  
+
+   <script>
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const gif = document.getElementById("mainGif");
+  const text = document.getElementById("text");
+
+  const noTexts = [
+    "Are you sure?",
+    "Really sure??",
+    "Are you positive?",
+    "Hannah please...",
+    "If you say no i'll be sad",
+    "Very sad.."
+  ];
+
+  let clicks = 0;
+
+  noBtn.addEventListener("click", () => {
+    clicks++;
+
+    if (clicks <= noTexts.length) {
+      noBtn.textContent = noTexts[clicks - 1];
+    }
+
+    
+    yesBtn.style.fontSize = 18 + clicks * 8 + "px";
+    yesBtn.style.padding = 12 + clicks * 12 + "px";
+
+    if (clicks >= noTexts.length) {
+     
+      noBtn.remove();
+      gif.remove();
+      text.remove();
+
+      yesBtn.style.position = "fixed";
+      yesBtn.style.top = "0";
+      yesBtn.style.left = "0";
+      yesBtn.style.width = "100vw";
+      yesBtn.style.height = "100vh";
+
+      yesBtn.style.fontSize = "48px";
+      yesBtn.style.padding = "0";
+      yesBtn.style.margin = "0";
+      yesBtn.style.borderRadius = "0";
+      
+      yesBtn.style.display = "flex";
+      yesBtn.style.alignItems = "center";
+      yesBtn.style.justifyContent = "center";
+
+      document.body.style.margin = "0";
+      document.body.style.overflow = "hidden";
+
+    
+      yesBtn.style.backgroundColor = "#4caf50";
+      yesBtn.style.color = "white";
+    }
+  });
+
+  yesBtn.addEventListener("click", () => {
+    window.location.href = "yes.html";
+  });
+
+</script>
+    
+ </body>
+</html>
